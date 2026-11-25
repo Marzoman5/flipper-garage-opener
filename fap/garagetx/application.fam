@@ -1,0 +1,10 @@
+App(
+    appid="garagetx",
+    name="garagetx",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="garagetx_app",
+    stack_size=4 * 1024,
+    fap_category="Sub-GHz",
+    fap_description="Headless: transmit a saved Security+ remote, advance its rolling counter, save it back. Launched per garage-button press.",
+    fap_version="1.0",
+)

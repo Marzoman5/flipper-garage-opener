@@ -1,0 +1,12 @@
+# build artifacts
+fap/garagetx/dist/
+fap/garagetx/.vscode/
+fap/garagetx/.sconsign.dblite
+*.o
+*.elf
+# python
+__pycache__/
+*.pyc
+# runtime logs
+server/serial.log
+*.log
