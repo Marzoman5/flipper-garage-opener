@@ -18,12 +18,12 @@ upload.LOG = os.path.join(HERE, "serial.log")  # keep serial chatter out of the 
 from upload import Flip, find
 
 # ------------------------- CONFIG (edit these) -------------------------
-GARAGE_PIN = "2468"          # CHANGE THIS. Required on every press.
+GARAGE_PIN = os.environ.get("GARAGE_PIN", "CHANGE_ME")  # set via env var, or edit here. Required on every press.
 PORT = 8080
 DOORS = {                     # button -> saved remote on the Flipper
-    "right": "/ext/subghz/Rightfixed.sub",   # unique serial 9740C4D4 - pair into RIGHT opener
-    "left":  "/ext/subghz/Leftfixed.sub",    # unique serial EBEEADD2 - pair into LEFT opener
-    "both":  "/ext/subghz/Middle.sub",       # unique serial 4B561046 - already paired to both
+    "right": "/ext/subghz/Rightfixed.sub",   # unique remote, paired into the RIGHT opener
+    "left":  "/ext/subghz/Leftfixed.sub",    # unique remote, paired into the LEFT opener
+    "both":  "/ext/subghz/Middle.sub",       # unique remote, paired into BOTH openers
 }
 # -----------------------------------------------------------------------
 
