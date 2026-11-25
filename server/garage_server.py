@@ -21,9 +21,9 @@ from upload import Flip, find
 GARAGE_PIN = "2468"          # CHANGE THIS. Required on every press.
 PORT = 8080
 DOORS = {                     # button -> saved remote on the Flipper
-    "right": "/ext/subghz/Gright.sub",
-    "left":  "/ext/subghz/Gleft.sub",
-    "both":  "/ext/subghz/Middle.sub",
+    "right": "/ext/subghz/Rightfixed.sub",   # unique serial 9740C4D4 - pair into RIGHT opener
+    "left":  "/ext/subghz/Leftfixed.sub",    # unique serial EBEEADD2 - pair into LEFT opener
+    "both":  "/ext/subghz/Middle.sub",       # unique serial 4B561046 - already paired to both
 }
 # -----------------------------------------------------------------------
 

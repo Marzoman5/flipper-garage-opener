@@ -1,0 +1,10 @@
+App(
+    appid="garagegen",
+    name="garagegen",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="garagegen_app",
+    stack_size=2 * 1024,
+    fap_category="Sub-GHz",
+    fap_description="Generate two fresh unique Security+ 1.0 remotes: Rightfixed.sub and Leftfixed.sub.",
+    fap_version="1.0",
+)
