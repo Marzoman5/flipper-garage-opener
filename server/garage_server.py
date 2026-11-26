@@ -113,6 +113,11 @@ PAGE = """<!doctype html>
     padding: 34px 20px; text-align: left; cursor: pointer;
   }
   .btn .hint { display:block; font-size: 12px; font-weight: 500; color: #8b94a3; margin-top: 4px; }
+  .btn .name { font-size: 22px; font-weight: 650; vertical-align: middle; }
+  .btn .car  { display:inline-flex; align-items:center; justify-content:center; width: 46px; height: 46px;
+               margin-right: 14px; vertical-align: middle; background:#fff; border-radius: 10px; padding: 5px; box-sizing: border-box; }
+  .btn .car img { max-width: 100%; max-height: 100%; object-fit: contain; display:block; }
+  .btn .car.emoji { background: transparent; font-size: 34px; line-height: 1; }
   .btn .fill {
     position: absolute; inset: 0; width: 0%; background: #2f6fed; opacity: .32;
     transition: width 0s linear;
@@ -144,11 +149,12 @@ PAGE = """<!doctype html>
   </div>
 
   <div id="pad" class="wrap" style="display:none">
-    <div class="btn right" data-door="right"><div class="fill"></div>Right door<span class="hint">hold to open / close</span></div>
-    <div class="btn left"  data-door="left"><div class="fill"></div>Left door<span class="hint">hold to open / close</span></div>
+    <div class="btn right" data-door="right"><div class="fill"></div><span class="car emoji">\U0001F351</span><span class="name">Tesla</span><span class="hint">hold to open / close</span></div>
+    <div class="btn left"  data-door="left"><div class="fill"></div><span class="car"><img src="/assets/mercedes-benz-logo-png_seeklogo-332844.png" alt="Mercedes"></span><span class="name">Roxanne</span><span class="hint">hold to open / close</span></div>
     <div class="btn both"  data-door="both"><div class="fill"></div>Both doors<span class="hint">hold to open / close</span></div>
   </div>
 
+  <audio id="roxanne" src="/assets/roxanne.mp3" preload="none"></audio>
   <div id="status"></div>
   <div class="foot">on your home Wi-Fi only</div>
 
@@ -162,6 +168,10 @@ function show(){
   document.getElementById('pad').style.display  = has ? 'flex' : 'none';
 }
 function setStatus(t, cls){ const s=document.getElementById('status'); s.textContent=t; s.className=cls||''; }
+
+// Roxanne: play a user-supplied /assets/roxanne.mp3 if present, else speak the name.
+function speakRoxanne(){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('Roxanne'); u.rate=0.85; speechSynthesis.speak(u); }catch(e){} }
+function sayRoxanne(){ const a=document.getElementById('roxanne'); if(a){ a.currentTime=0; a.play().catch(()=>speakRoxanne()); } else { speakRoxanne(); } }
 
 async function fire(door){
   setStatus('sending\u2026');
@@ -178,7 +188,7 @@ async function fire(door){
 document.querySelectorAll('.btn').forEach(btn=>{
   let t=null, fired=false;
   const fill=btn.querySelector('.fill');
-  const start=(e)=>{ e.preventDefault(); fired=false; fill.style.transition='width '+HOLD+'ms linear'; fill.style.width='100%';
+  const start=(e)=>{ e.preventDefault(); if(btn.dataset.door==='left') sayRoxanne(); fired=false; fill.style.transition='width '+HOLD+'ms linear'; fill.style.width='100%';
     t=setTimeout(()=>{ fired=true; navigator.vibrate&&navigator.vibrate(30); fire(btn.dataset.door); reset(); }, HOLD); };
   const reset=()=>{ clearTimeout(t); fill.style.transition='width .12s'; fill.style.width='0%'; };
   const cancel=()=>{ if(!fired) setStatus(''); reset(); };
@@ -209,8 +219,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._send(200, PAGE)
+        elif self.path.startswith("/assets/"):
+            self._send_asset(self.path[len("/assets/"):])
         else:
             self._send(404, "not found")
+
+    def _send_asset(self, name):
+        name = os.path.basename(name.split("?")[0])
+        path = os.path.join(HERE, "assets", name)
+        if not name or not os.path.isfile(path):
+            self._send(404, "not found")
+            return
+        ext = os.path.splitext(name)[1].lower()
+        ctype = {".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
+                 ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}.get(ext, "application/octet-stream")
+        with open(path, "rb") as f:
+            self._send(200, f.read(), ctype)
 
     def do_POST(self):
         if self.path != "/fire":

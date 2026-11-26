@@ -10,3 +10,5 @@ __pycache__/
 # runtime logs
 server/serial.log
 *.log
+# local secret: garage PIN (do not commit)
+server/.pin.txt
