@@ -37,7 +37,7 @@ phone (home Wi-Fi)  ->  garage_server.py (PC)  ->  USB  ->  Flipper  ->  RF  -> 
    > PC — it is **not reliable**, don't use it.)
 
 **On the PC** (always-on, Flipper plugged in, near the garage)
-1. Install Python 3 and `pip install pyserial`.
+1. Install Python 3, then `pip install -r requirements.txt` (just pyserial).
 2. Edit the top of `server/garage_server.py`: set your **PIN** and map each button to the saved
    remote's filename in `DOORS`.
 3. Run it:
@@ -64,6 +64,7 @@ phone (home Wi-Fi)  ->  garage_server.py (PC)  ->  USB  ->  Flipper  ->  RF  -> 
 ## Files
 
 - `server/garage_server.py` — the web server + phone page.
+- `flipper.py` — self-contained Flipper serial control (needs only pyserial); used by every script.
 - `fap/garagetx/` — source for the send-and-roll Flipper app. `prebuilt/garagetx.fap` is the built copy.
 - `fap/garagegen/` — experimental key generator (unreliable; use Add Manually instead).
-- `deploy.py`, `fire.py`, `gen_and_verify.py` — helper scripts used during setup/testing.
+- `deploy.py` — install the prebuilt FAP onto the Flipper. `fire.py`, `gen_and_verify.py` — setup/test helpers.

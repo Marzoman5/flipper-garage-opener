@@ -12,10 +12,8 @@ import os, sys, time, json, socket, threading, tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, r"C:\Users\aemar\Documents\Archive\Flipper\wifi_rescue")
-import upload
-upload.LOG = os.path.join(HERE, "serial.log")  # keep serial chatter out of the wifi log
-from upload import Flip, find
+sys.path.insert(0, os.path.dirname(HERE))  # repo root, where flipper.py lives
+from flipper import Flip, find
 
 # ------------------------- CONFIG (edit these) -------------------------
 GARAGE_PIN = os.environ.get("GARAGE_PIN", "CHANGE_ME")  # set via env var, or edit here. Required on every press.

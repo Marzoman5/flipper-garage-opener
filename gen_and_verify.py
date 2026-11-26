@@ -1,10 +1,10 @@
 """Install garagegen.fap, run it to create Rightfixed/Leftfixed, and print all remote keys. No TX."""
 import sys, os, time, re
-WIFI = r"C:\Users\aemar\Documents\Archive\Flipper\wifi_rescue"
-sys.path.insert(0, WIFI)
-from upload import Flip, find
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from flipper import Flip, find
 
-GEN_FAP = r"C:\Users\aemar\Documents\Archive\Flipper\garage\fap\garagegen\dist\garagegen.fap"
+GEN_FAP = os.path.join(HERE, "prebuilt", "garagegen.fap")
 
 
 def field(s, name):

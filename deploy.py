@@ -1,11 +1,11 @@
 """Install garagetx.fap and run a NO-TRANSMIT launch test (bogus target -> ERR read).
 Also prints the Protocol/Freq/Key of the three saved remotes. Does NOT move any door."""
 import sys, os, time, tempfile
-WIFI = r"C:\Users\aemar\Documents\Archive\Flipper\wifi_rescue"
-sys.path.insert(0, WIFI)
-from upload import Flip, find
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from flipper import Flip, find
 
-FAP = r"C:\Users\aemar\Documents\Archive\Flipper\garage\fap\garagetx\dist\garagetx.fap"
+FAP = os.path.join(HERE, "prebuilt", "garagetx.fap")
 REMOTES = ["/ext/subghz/Gright.sub", "/ext/subghz/Gleft.sub", "/ext/subghz/Middle.sub"]
 
 

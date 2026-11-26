@@ -1,8 +1,8 @@
 """fire.py /ext/subghz/<file>.sub  -- set target, trigger garagetx (TRANSMITS), report result + key change."""
 import sys, os, time, tempfile, re
-WIFI = r"C:\Users\aemar\Documents\Archive\Flipper\wifi_rescue"
-sys.path.insert(0, WIFI)
-from upload import Flip, find
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from flipper import Flip, find
 
 FAP_PATH = "/ext/apps/Sub-GHz/garagetx.fap"
 
